@@ -1,5 +1,7 @@
 package com.example.demo.service;
 
+import java.util.Optional;
+
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -25,9 +27,14 @@ public class SignupService {
 	/**
 	 * ユーザー情報テーブル 新規登録
 	 * @param form 入力情報
-	 * @return 表示画面
+	 * @return 登録情報(ユーザー情報Entity)、既に同じユーザーIDで登録がある場合はEmpty
 	*/	
-	public UserInfo resistUserInfo(SignupForm form){
+	public Optional<UserInfo> resistUserInfo(SignupForm form){
+		var userInfoExisted = repository.findById(form.getLoginId());
+		if (userInfoExisted.isPresent()) {
+			return Optional.empty();
+		}
+		
 		var userInfo = new UserInfo();
 		userInfo.setLoginId(form.getLoginId());
 		userInfo.setPassword(form.getPassword());
@@ -35,6 +42,7 @@ public class SignupService {
 		var encodedPassword = passwordEncoder.encode(form.getPassword());
 		userInfo.setPassword(encodedPassword);
 		
-		return repository.save(userInfo);
+		return Optional.of(repository.save(userInfo));
 	}
 }
+

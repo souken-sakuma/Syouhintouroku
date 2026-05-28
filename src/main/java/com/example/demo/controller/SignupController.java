@@ -7,8 +7,10 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import com.example.demo.constant.MessageConst;
 import com.example.demo.form.SignupForm;
 import com.example.demo.service.SignupService;
+import com.example.demo.util.AppUtil;
 
 import lombok.RequiredArgsConstructor;
 
@@ -52,8 +54,21 @@ public class SignupController {
 	@PostMapping("/signup")
 	public String signup(Model model, SignupForm form) {
 
-	    service.resistUserInfo(form);
+	    var userInfoOpt = service.resistUserInfo(form);
 
-	    return "redirect:/login";  // ← これが必須
+	    if (userInfoOpt.isEmpty()) {
+	        // 登録失敗（例：login_id が重複）
+	        var errorMsg = AppUtil.getMessage(messageSource, MessageConst.SIGNUP_EXISTED_LOGIN_ID);
+	        model.addAttribute("message", errorMsg);
+	        return "signup";   // ← エラー時は登録画面に戻す
+	    }
+
+	    // 登録成功
+	    var successMsg = AppUtil.getMessage(messageSource, MessageConst.SIGNUP_RESIST_SUCCEED);
+	    model.addAttribute("message", successMsg);
+
+	    return "redirect:/login";   // ← 成功時はログイン画面へ
 	}
+
 }
+
