@@ -36,6 +36,8 @@ dependencies {
 	testAnnotationProcessor 'org.projectlombok:lombok'
 	implementation 'org.springframework.security:spring-security-core'
 	implementation 'org.springframework.boot:spring-boot-starter-security'
+	implementation 'com.github.dozermapper:dozer-spring-boot-starter:6.5.2'
+}
 	
 }
 

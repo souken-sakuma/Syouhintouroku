@@ -9,20 +9,16 @@ import org.springframework.security.web.SecurityFilterChain;
 @Configuration
 public class SecurityConfig {
 
-	 @Bean
-	    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-	        http
-	            .authorizeHttpRequests(auth -> auth
-	                .anyRequest().permitAll()
-	            )
-	            .formLogin(login -> login
-	                .loginPage("/login")              // ← 自作ログイン画面を使う
-	                .loginProcessingUrl("/login")
-	                .failureUrl("/login?error")       // ← エラー時に戻す
-	                .permitAll()
-	            );
+        http
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                .anyRequest().permitAll()   // ★ 全ての URL を許可（自作ログイン用）
+            )
+            .formLogin(form -> form.disable()); // ★ Spring Security のログインを完全無効化
 
-	        return http.build();
-	    }
-	}
+        return http.build();
+    }
+}

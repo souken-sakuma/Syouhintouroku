@@ -24,9 +24,10 @@ public class LoginController {
 
 	/** ログイン画面サービス */
 	private final LoginService service;
-	
 	/** PasswordEncoder */
 	private final PasswordEncoder passwordEncoder;
+	/** メッセージソース */
+	private final MessageSource messageSource;
 	
 	
 	@GetMapping("/login")
@@ -43,8 +44,6 @@ public class LoginController {
 	    return "login";
 	}
 	
-	/** メッセージソース */
-	private final MessageSource messageSource;
 	
 	/**
 	 * 初期表示
